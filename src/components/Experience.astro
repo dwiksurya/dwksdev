@@ -1,0 +1,65 @@
+---
+const experiences = [
+    {
+        period: "Oct 2022 — Present",
+        company: "PT Informatika Media Pratama",
+        location: "East Jakarta, Indonesia · On-site",
+        role: "Software Engineer",
+    },
+    {
+        period: "Feb 2020 — Jun 2021",
+        company: "Alfaris Solution",
+        location: "Freelance",
+        role: "Full-stack Developer",
+    },
+];
+---
+
+<section id="experience" class="py-24 md:py-32">
+    <!-- Section Heading -->
+    <div class="mb-12 md:mb-16">
+        <span class="mb-3 block text-xs uppercase tracking-widest text-muted">
+            Experience
+        </span>
+
+        <h2 class="text-3xl tracking-tight md:text-4xl">Where I've worked.</h2>
+    </div>
+
+    <!-- Experience List -->
+    <div class="border-t border-current/10">
+        {experiences.map((experience, index) => (
+            <article class="grid grid-cols-1 gap-5 border-b border-current/10 py-8 md:grid-cols-[180px_1fr] md:gap-10 md:py-10">
+                <!-- Period -->
+                <div class="flex items-start justify-between md:block">
+                    <span class="text-xs text-muted">{experience.period}</span>
+
+                    {index === 0 && (
+                        <span class="inline-flex items-center gap-1.5 text-xs text-muted md:mt-3 md:flex">
+                            <span class="size-1.5 rounded-full bg-emerald-500"></span>
+                            Current
+                        </span>
+                    )}
+                </div>
+
+                <!-- Details -->
+                <div class="min-w-0">
+                    <div class="flex flex-col gap-1 md:flex-row md:items-start md:justify-between md:gap-4">
+                        <div>
+                            <h3 class="text-xl font-medium tracking-tight">
+                                {experience.company}
+                            </h3>
+
+                            <p class="mt-1 text-xs text-muted">
+                                {experience.role}
+                            </p>
+                        </div>
+
+                        <span class="shrink-0 text-xs text-muted md:pt-2">
+                            {experience.location}
+                        </span>
+                    </div>
+                </div>
+            </article>
+        ))}
+    </div>
+</section>

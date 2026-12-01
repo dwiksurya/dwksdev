@@ -1,1 +1,41 @@
+
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", sans-serif;
+  --font-mono: "Geist Mono Variable", monospace;
+
+  --color-background: #f3f1e9;
+  --color-surface: #FFFFFF;
+  --color-foreground: #24291f;
+  --color-muted: #77756F;
+  --color-border: #E7E5E0;
+  --color-secondary: ##e5ded4;
+}
+
+*,
+::after,
+::before {
+  box-sizing: border-box;
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-foreground);
+  color: white;
+}

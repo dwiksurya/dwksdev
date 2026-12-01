@@ -1,0 +1,160 @@
+---
+import { Icon } from "astro-icon/components";
+
+const projects = [
+    {
+        number: "01",
+        category: "AI Platform · Product",
+        name: "Nara AI Spot",
+        description:
+            "An AI-powered workspace designed for students, providing access to intelligent tools within partner cafés.",
+        meta: "Full-stack Developer · Next.js / Django / PostgreSQL / Redis",
+        image: "/images/projects/nara.png",
+        caseStudy: "#",
+        source: "#",
+    },
+    {
+        number: "02",
+        category: "Open Source · Portfolio Build",
+        name: "Bentomux",
+        description:
+            "Native desktop workspace for running every coding agent in one calm window — with persistent terminals, live agent state, and approval handling.",
+        meta: "Full-stack Developer · Tauri 2 / Rust",
+        image: "/images/projects/bentomux.png",
+        caseStudy: "#",
+        source: "#",
+    },
+    {
+        number: "03",
+        category: "Enterprise Application · Telkom Indonesia",
+        name: "Digital Review",
+        description:
+            "A document management and digital review platform for managing project approvals, workflows, and collaboration.",
+        meta: "Full-stack Developer · Laravel / PHP / MySQL / Redis",
+        image: "/images/projects/digireview.png",
+        caseStudy: "#",
+        source: "#",
+    },
+];
+---
+
+<section id="projects" class="py-24 md:py-32">
+    <!-- Section Heading -->
+    <div class="mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between">
+        <div>
+            <span class="mb-3 block text-xs uppercase tracking-widest text-muted">
+                Projects
+            </span>
+
+            <h2 class="text-3xl tracking-tight md:text-4xl">
+                A few things I've built.
+            </h2>
+        </div>
+
+        <a
+            href="#projects"
+            class="group relative inline-flex items-center gap-2 py-3 text-sm text-foreground"
+        >
+            View all projects
+            <Icon
+                name="solar:arrow-right-up-linear"
+                class="size-4 opacity-80 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+            />
+            <span class="absolute bottom-1 left-0 right-0 h-px bg-current opacity-10 transition-opacity duration-300 group-hover:opacity-100"></span>
+        </a>
+    </div>
+
+    <!-- Project Grid -->
+    <div class="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 md:gap-y-16">
+        {projects.map((project, index) => (
+            <article class="group min-w-0">
+                <!-- Project Preview -->
+                <div class="mb-6 overflow-hidden rounded-2xl bg-surface">
+                    {project.caseStudy ? (
+                        <a
+                            href={project.caseStudy}
+                            aria-label={`View ${project.name} case study`}
+                            class="block"
+                        >
+                            <div class="aspect-[16/10] overflow-hidden p-5 bg-[#e5ded4]">
+                                <img
+                                    src={project.image}
+                                    alt={`${project.name} project preview`}
+                                    loading="lazy"
+                                    class="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] rounded"
+                                />
+                            </div>
+                        </a>
+                    ) : (
+                        <div class="aspect-[16/10] overflow-hidden">
+                            <img
+                                src={project.image}
+                                alt={`${project.name} project preview`}
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                            />
+                        </div>
+                    )}
+                </div>
+
+                <!-- Project Information -->
+                <div class="flex flex-col gap-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs text-muted">
+                            {project.category}
+                        </span>
+
+                        <span class="text-xs text-muted tabular-nums">
+                            {project.number} /{" "}
+                            {String(projects.length).padStart(2, "0")}
+                        </span>
+                    </div>
+
+                    <h3 class="text-xl font-medium tracking-tight">
+                        {project.name}
+                    </h3>
+
+                    <p class="max-w-[480px] text-sm leading-6 text-muted">
+                        {project.description}
+                    </p>
+
+                    <!-- Role & Stack -->
+                    <p class="mt-1 text-xs leading-6 text-muted">
+                        {project.meta}
+                    </p>
+
+                    <!-- Project Links -->
+                    <div class="mt-2 flex items-center gap-5">
+                        {project.caseStudy && (
+                            <a
+                                href={project.caseStudy}
+                                class="group/link inline-flex items-center gap-1.5 text-xs text-foreground"
+                            >
+                                Case study
+                                <Icon
+                                    name="solar:arrow-right-up-linear"
+                                    class="size-3.5 opacity-50 transition-all duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:opacity-100"
+                                />
+                            </a>
+                        )}
+
+                        {project.source && (
+                            <a
+                                href={project.source}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="group/link inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-foreground"
+                            >
+                                Source
+                                <Icon
+                                    name="solar:arrow-right-up-linear"
+                                    class="size-3.5 opacity-50 transition-all duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:opacity-100"
+                                />
+                            </a>
+                        )}
+                    </div>
+                </div>
+            </article>
+        ))}
+    </div>
+</section>

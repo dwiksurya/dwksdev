@@ -1,0 +1,73 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<section class="relative flex min-h-[calc(100svh-80px)] flex-col justify-center leading-7">
+    <div class="flex w-full flex-col-reverse items-center justify-between gap-10 py-20 md:flex-row md:gap-8">
+        <!-- Hero Content -->
+        <div class="max-w-[590px]">
+            <div class="hero-name mb-4">
+                <h1 class="mb-2 text-4xl">
+                    Hi, I'm <span class="text-muted">Dwi.</span>
+                </h1>
+
+                <span class="text-muted font-light">
+                    Dwi Kurnia Surya · Jakarta, Indonesia
+                </span>
+            </div>
+
+            <div class="hero-desc mb-6 flex flex-col gap-2">
+                <p>
+                    I’m a software developer with 4+ years building scalable web
+                    applications and focus on creating reliable, maintainable,
+                    and impactful solutions.
+                </p>
+
+                <p class="text-muted">
+                    Explore some of my selected projects below.
+                </p>
+            </div>
+
+            <!-- Actions -->
+            <div class="hero-actions flex items-center gap-2">
+                <a
+                    href="#projects"
+                    class="inline-flex items-center gap-2 rounded-xl bg-foreground px-6 py-3 text-sm text-background transition-opacity hover:opacity-80"
+                >
+                    Projects
+                    <Icon name="solar:arrow-right-up-linear" size={14} />
+                </a>
+
+                <a
+                    href="/resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm text-foreground underline decoration-1 underline-offset-4 transition-colors hover:decoration-2"
+                >
+                    Resume
+                    <Icon name="solar:arrow-right-up-linear" size={14} />
+                </a>
+            </div>
+        </div>
+
+        <!-- Profile Image -->
+        <div class="shrink-0">
+            <img
+                class="w-[220px] rounded-2xl object-cover md:w-[270px]"
+                src="/images/profile.png"
+                alt="Dwi Kurnia Surya"
+                width="270"
+                height="270"
+            />
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <a
+        href="#projects"
+        aria-label="Scroll to projects"
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted transition-colors hover:text-foreground motion-safe:animate-bounce motion-reduce:animate-none"
+    >
+        <Icon name="solar:alt-arrow-down-linear" size={22} />
+    </a>
+</section>
