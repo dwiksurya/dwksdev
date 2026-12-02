@@ -1,112 +1,119 @@
+
 ---
 import { Icon } from "astro-icon/components";
 
 const projects = [
     {
         number: "01",
-        category: "AI Platform · Product",
-        name: "Nara AI Spot",
-        description:
-            "An AI-powered workspace designed for students, providing access to intelligent tools within partner cafés.",
-        meta: "Full-stack Developer · Next.js / Django / PostgreSQL / Redis",
-        image: "/images/projects/nara.png",
-        caseStudy: "#",
-        source: "#",
-    },
-    {
-        number: "02",
         category: "Open Source · Portfolio Build",
         name: "Bentomux",
         description:
             "Native desktop workspace for running every coding agent in one calm window — with persistent terminals, live agent state, and approval handling.",
-        meta: "Full-stack Developer · Tauri 2 / Rust",
+        meta: "Developer · Tauri 2 / Rust",
         image: "/images/projects/bentomux.png",
         caseStudy: "#",
-        source: "#",
+        source: "https://bentomux.takora.dev",
+    },
+    {
+        number: "02",
+        category: "AI Platform · Product",
+        name: "Nara AI Spot",
+        description:
+            "An AI-powered workspace platform that provides location-based access to AI services in partner cafes, enabling students and visitors to explore AI capabilities through a seamless chat experience.",
+        meta: "Developer · Next.js / Django",
+        image: "/images/projects/nara.png",
+        caseStudy: null,
+        source: null,
     },
     {
         number: "03",
         category: "Enterprise Application · Telkom Indonesia",
-        name: "Digital Review",
+        name: "Digireview 2.0",
         description:
             "A document management and digital review platform for managing project approvals, workflows, and collaboration.",
-        meta: "Full-stack Developer · Laravel / PHP / MySQL / Redis",
+        meta: "Developer · Laravel / PHP",
         image: "/images/projects/digireview.png",
-        caseStudy: "#",
-        source: "#",
+        caseStudy: null,
+        source: null,
+    },
+    {
+        number: "04",
+        category:
+            "Government Application · Kementerian Agama Republik Indonesia",
+        name: "Beasiswa Indonesia Bangkit",
+        description:
+            "A scholarship management platform designed to streamline the end-to-end scholarship application process, including applicant registration, document verification, selection stages, and administrative management.",
+        meta: "Developer · Laravel / PHP",
+        image: "/images/projects/kemenag-lpdp.png",
+        caseStudy: null,
+        source: null,
     },
 ];
 ---
 
 <section id="projects" class="py-24 md:py-32">
-    <!-- Section Heading -->
     <div class="mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between">
         <div>
-            <span class="mb-3 block text-xs uppercase tracking-widest text-muted">
+            <span class="mb-3 block text-xs uppercase tracking-widest text-muted" data-project-heading>
                 Projects
             </span>
 
-            <h2 class="text-3xl tracking-tight md:text-4xl">
+            <h2 class="text-3xl tracking-tight md:text-4xl" data-project-heading>
                 A few things I've built.
             </h2>
         </div>
 
         <a
-            href="#projects"
-            class="group relative inline-flex items-center gap-2 py-3 text-sm text-foreground"
+            href="/projects"
+            class="project-link group relative inline-flex items-center gap-2 py-3 text-sm text-foreground"
+            data-project-heading
         >
             View all projects
+
             <Icon
                 name="solar:arrow-right-up-linear"
                 class="size-4 opacity-80 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
             />
-            <span class="absolute bottom-1 left-0 right-0 h-px bg-current opacity-10 transition-opacity duration-300 group-hover:opacity-100"></span>
+
+            <span class="absolute bottom-1 left-0 right-0 h-px origin-left scale-x-0 bg-current opacity-20 transition-transform duration-300 group-hover:scale-x-100"></span>
         </a>
     </div>
 
-    <!-- Project Grid -->
     <div class="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 md:gap-y-16">
-        {projects.map((project, index) => (
-            <article class="group min-w-0">
+        {projects.map((project) => (
+            <article
+                class="project-card group min-w-0"
+                data-project
+            >
                 <!-- Project Preview -->
-                <div class="mb-6 overflow-hidden rounded-2xl bg-surface">
-                    {project.caseStudy ? (
-                        <a
-                            href={project.caseStudy}
-                            aria-label={`View ${project.name} case study`}
-                            class="block"
-                        >
-                            <div class="aspect-[16/10] overflow-hidden p-5 bg-[#e5ded4]">
-                                <img
-                                    src={project.image}
-                                    alt={`${project.name} project preview`}
-                                    loading="lazy"
-                                    class="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] rounded"
-                                />
-                            </div>
-                        </a>
-                    ) : (
-                        <div class="aspect-[16/10] overflow-hidden">
+                <div class="project-image mb-6 overflow-hidden rounded-2xl bg-surface">
+                    <a
+                        href={project.caseStudy ?? project.source ?? "#"}
+                        target={project.source && !project.caseStudy ? "_blank" : undefined}
+                        rel={project.source && !project.caseStudy ? "noopener noreferrer" : undefined}
+                        aria-label={`View ${project.name}`}
+                        class="block"
+                    >
+                        <div class="aspect-[16/10] overflow-hidden bg-[#e5ded4] p-5">
                             <img
                                 src={project.image}
                                 alt={`${project.name} project preview`}
                                 loading="lazy"
-                                class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                                class="h-full w-full rounded object-cover"
                             />
                         </div>
-                    )}
+                    </a>
                 </div>
 
                 <!-- Project Information -->
-                <div class="flex flex-col gap-3">
+                <div class="project-info flex flex-col gap-3">
                     <div class="flex items-center justify-between gap-3">
                         <span class="text-xs text-muted">
                             {project.category}
                         </span>
 
-                        <span class="text-xs text-muted tabular-nums">
-                            {project.number} /{" "}
-                            {String(projects.length).padStart(2, "0")}
+                        <span class="shrink-0 text-xs tabular-nums text-muted">
+                            {project.number} / {String(projects.length).padStart(2, "0")}
                         </span>
                     </div>
 
@@ -118,7 +125,6 @@ const projects = [
                         {project.description}
                     </p>
 
-                    <!-- Role & Stack -->
                     <p class="mt-1 text-xs leading-6 text-muted">
                         {project.meta}
                     </p>
@@ -128,7 +134,7 @@ const projects = [
                         {project.caseStudy && (
                             <a
                                 href={project.caseStudy}
-                                class="group/link inline-flex items-center gap-1.5 text-xs text-foreground"
+                                class="project-link group/link inline-flex items-center gap-1.5 text-xs text-foreground"
                             >
                                 Case study
                                 <Icon
@@ -143,7 +149,7 @@ const projects = [
                                 href={project.source}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="group/link inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-foreground"
+                                class="project-link group/link inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-foreground"
                             >
                                 Source
                                 <Icon
@@ -158,3 +164,185 @@ const projects = [
         ))}
     </div>
 </section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const initProjects = () => {
+        const cards = gsap.utils.toArray<HTMLElement>("[data-project]");
+        const headings = gsap.utils.toArray<HTMLElement>(
+            "[data-project-heading]"
+        );
+
+        const mm = gsap.matchMedia();
+
+        // Respect reduced motion preference
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            // Section heading reveal
+            gsap.fromTo(
+                headings,
+                {
+                    y: 20,
+                    opacity: 0,
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.12,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: "#projects",
+                        start: "top 85%",
+                        once: true,
+                    },
+                }
+            );
+
+            // Project cards reveal
+            cards.forEach((card) => {
+                const image = card.querySelector<HTMLElement>(
+                    ".project-image"
+                );
+
+                const imageElement = card.querySelector<HTMLElement>(
+                    ".project-image img"
+                );
+
+                const info = card.querySelector<HTMLElement>(
+                    ".project-info"
+                );
+
+                if (!image || !imageElement || !info) return;
+
+                const textElements = Array.from(info.children);
+
+                const timeline = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 85%",
+                        once: true,
+                    },
+                });
+
+                // Image mask reveal
+                timeline.fromTo(
+                    image,
+                    {
+                        clipPath: "inset(100% 0 0 0)",
+                    },
+                    {
+                        clipPath: "inset(0% 0 0 0)",
+                        duration: 0.9,
+                        ease: "power3.inOut",
+                    }
+                );
+
+                // Image subtle zoom during reveal
+                timeline.fromTo(
+                    imageElement,
+                    {
+                        scale: 1.12,
+                    },
+                    {
+                        scale: 1,
+                        duration: 1.2,
+                        ease: "power3.out",
+                    },
+                    "<"
+                );
+
+                // Text stagger reveal
+                timeline.fromTo(
+                    textElements,
+                    {
+                        y: 18,
+                        opacity: 0,
+                    },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.6,
+                        stagger: 0.08,
+                        ease: "power3.out",
+                        clearProps: "transform",
+                    },
+                    "-=0.45"
+                );
+            });
+
+            // Image hover interaction
+            cards.forEach((card) => {
+                const image = card.querySelector<HTMLImageElement>(
+                    ".project-image img"
+                );
+
+                if (!image) return;
+
+                const enter = () => {
+                    gsap.to(image, {
+                        scale: 1.035,
+                        duration: 0.65,
+                        ease: "power2.out",
+                        overwrite: "auto",
+                    });
+                };
+
+                const leave = () => {
+                    gsap.to(image, {
+                        scale: 1,
+                        duration: 0.65,
+                        ease: "power2.out",
+                        overwrite: "auto",
+                    });
+                };
+
+                card.addEventListener("mouseenter", enter);
+                card.addEventListener("mouseleave", leave);
+
+                return () => {
+                    card.removeEventListener("mouseenter", enter);
+                    card.removeEventListener("mouseleave", leave);
+                };
+            });
+        });
+
+        // Reduced motion: show everything immediately
+        mm.add("(prefers-reduced-motion: reduce)", () => {
+            gsap.set([...headings, ...cards], {
+                clearProps: "all",
+            });
+
+            cards.forEach((card) => {
+                const image = card.querySelector(".project-image");
+                const info = card.querySelector(".project-info");
+
+                if (image) gsap.set(image, { clearProps: "all" });
+                if (info) gsap.set(info.children, { clearProps: "all" });
+            });
+        });
+
+        return () => {
+            mm.revert();
+        };
+    };
+
+    let cleanup: (() => void) | undefined;
+
+    const setup = () => {
+        cleanup?.();
+        cleanup = initProjects();
+    };
+
+    setup();
+
+    document.addEventListener("astro:page-load", setup);
+
+    document.addEventListener("astro:before-swap", () => {
+        cleanup?.();
+        cleanup = undefined;
+    });
+</script>

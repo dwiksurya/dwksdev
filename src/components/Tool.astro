@@ -1,0 +1,270 @@
+
+---
+import { Icon } from "astro-icon/components";
+
+const stackGroups = [
+    {
+        category: "Languages",
+        items: [
+            { name: "PHP", icon: "simple-icons:php" },
+            { name: "Python", icon: "simple-icons:python" },
+            { name: "Go", icon: "simple-icons:go" },
+            { name: "JavaScript", icon: "simple-icons:javascript" },
+            { name: "TypeScript", icon: "simple-icons:typescript" },
+        ],
+    },
+    {
+        category: "Frameworks & Libraries",
+        items: [
+            { name: "Laravel", icon: "simple-icons:laravel" },
+            { name: "Lumen", icon: "simple-icons:laravel" },
+            { name: "Django", icon: "simple-icons:django" },
+            { name: "Next.js", icon: "simple-icons:nextdotjs" },
+            { name: "React", icon: "simple-icons:react" },
+            { name: "NestJS", icon: "simple-icons:nestjs" },
+            { name: "Livewire", icon: "simple-icons:livewire" },
+            { name: "Tailwind CSS", icon: "simple-icons:tailwindcss" },
+        ],
+    },
+    {
+        category: "Databases & Search",
+        items: [
+            { name: "PostgreSQL", icon: "simple-icons:postgresql" },
+            { name: "MySQL", icon: "simple-icons:mysql" },
+            { name: "SQLite", icon: "simple-icons:sqlite" },
+            { name: "Redis", icon: "simple-icons:redis" },
+            { name: "Meilisearch", icon: "simple-icons:meilisearch" },
+        ],
+    },
+    {
+        category: "DevOps & Infrastructure",
+        items: [
+            { name: "Docker", icon: "simple-icons:docker" },
+            { name: "Kubernetes", icon: "simple-icons:kubernetes" },
+            { name: "GitLab CI/CD", icon: "simple-icons:gitlab" },
+            { name: "DigitalOcean", icon: "simple-icons:digitalocean" },
+            { name: "Linux", icon: "simple-icons:linux" },
+        ],
+    },
+    {
+        category: "Development Tools",
+        items: [
+            { name: "Git", icon: "simple-icons:git" },
+            { name: "GitLab", icon: "simple-icons:gitlab" },
+            { name: "Postman", icon: "simple-icons:postman" },
+            { name: "VS Code", icon: "simple-icons:visualstudiocode" },
+            { name: "Cypress", icon: "simple-icons:cypress" },
+        ],
+    },
+];
+---
+
+<section id="tools" class="py-24 md:py-32">
+    <!-- Section Heading -->
+    <div class="tools-heading mb-12 md:mb-16">
+        <span class="mb-3 block text-xs uppercase tracking-widest text-muted">
+            Tools & Stack
+        </span>
+
+        <h2 class="text-3xl tracking-tight md:text-4xl">
+            Technologies I work with.
+        </h2>
+
+        <p class="mt-4 max-w-xl text-sm leading-7 text-muted">
+            A collection of technologies and tools I use to build,
+            maintain, and scale web applications and digital products.
+        </p>
+    </div>
+
+    <!-- Stack Groups -->
+    <div class="border-t border-current/10">
+        {stackGroups.map((group, index) => (
+            <div
+                class="tools-group grid grid-cols-1 gap-5 border-b border-current/10 py-7 md:grid-cols-[220px_1fr] md:gap-10 md:py-8"
+                data-tools-group
+            >
+                <!-- Category -->
+                <div class="flex items-start gap-3">
+                    <span class="mt-0.5 text-[10px] tabular-nums text-muted/50">
+                        {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <h3 class="text-sm font-medium">
+                        {group.category}
+                    </h3>
+                </div>
+
+                <!-- Technology Items -->
+                <div class="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                        <div
+                            class="tool-item inline-flex items-center gap-2 rounded-lg border border-current/10 px-3 py-2 text-xs text-muted transition-colors duration-300 hover:border-current/30 hover:text-foreground"
+                            data-tool-item
+                        >
+                            <Icon
+                                name={item.icon}
+                                class="tool-icon size-4 shrink-0 transition-transform duration-300"
+                            />
+
+                            <span>{item.name}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        ))}
+    </div>
+</section>
+
+<script>
+    import gsap from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const initTools = () => {
+        const section = document.querySelector("#tools");
+
+        if (!section) return () => {};
+
+        const mm = gsap.matchMedia();
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            const heading = section.querySelector(".tools-heading");
+            const groups = gsap.utils.toArray<HTMLElement>(
+                section.querySelectorAll("[data-tools-group]")
+            );
+
+            // Heading reveal
+            gsap.fromTo(
+                heading,
+                {
+                    y: 24,
+                    opacity: 0,
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: heading,
+                        start: "top 88%",
+                        once: true,
+                    },
+                }
+            );
+
+            // Category and technology reveal
+            groups.forEach((group) => {
+                const category = group.querySelector("h3");
+                const number = group.querySelector("span");
+                const items = group.querySelectorAll("[data-tool-item]");
+
+                const timeline = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: group,
+                        start: "top 88%",
+                        once: true,
+                    },
+                });
+
+                // Category reveal
+                timeline.fromTo(
+                    [number, category],
+                    {
+                        y: 14,
+                        opacity: 0,
+                    },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.5,
+                        stagger: 0.06,
+                        ease: "power3.out",
+                    }
+                );
+
+                // Technology chips stagger
+                timeline.fromTo(
+                    items,
+                    {
+                        y: 12,
+                        opacity: 0,
+                        scale: 0.96,
+                    },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        scale: 1,
+                        duration: 0.45,
+                        stagger: 0.045,
+                        ease: "power2.out",
+                    },
+                    "-=0.25"
+                );
+            });
+
+            // Icon hover interaction
+            const items = section.querySelectorAll<HTMLElement>(
+                "[data-tool-item]"
+            );
+
+            items.forEach((item) => {
+                const icon = item.querySelector(".tool-icon");
+
+                if (!icon) return;
+
+                const enter = () => {
+                    gsap.to(icon, {
+                        scale: 1.15,
+                        y: -1,
+                        duration: 0.25,
+                        ease: "power2.out",
+                    });
+                };
+
+                const leave = () => {
+                    gsap.to(icon, {
+                        scale: 1,
+                        y: 0,
+                        duration: 0.25,
+                        ease: "power2.out",
+                    });
+                };
+
+                item.addEventListener("mouseenter", enter);
+                item.addEventListener("mouseleave", leave);
+
+                return () => {
+                    item.removeEventListener("mouseenter", enter);
+                    item.removeEventListener("mouseleave", leave);
+                };
+            });
+        });
+
+        // Reduced motion support
+        mm.add("(prefers-reduced-motion: reduce)", () => {
+            gsap.set(section.querySelectorAll("*"), {
+                clearProps: "opacity,transform",
+            });
+        });
+
+        return () => mm.revert();
+    };
+
+    let cleanup: (() => void) | undefined;
+
+    const setup = () => {
+        cleanup?.();
+        cleanup = initTools();
+    };
+
+    setup();
+
+    document.addEventListener("astro:before-swap", () => {
+        cleanup?.();
+        cleanup = undefined;
+    });
+
+    document.addEventListener("astro:page-load", setup);
+</script>

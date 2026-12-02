@@ -1,63 +1,106 @@
+
 ---
 import { Icon } from "astro-icon/components";
 ---
 
-<section class="relative flex min-h-[calc(100svh-80px)] flex-col justify-center leading-7">
-    <div class="flex w-full flex-col-reverse items-center justify-between gap-10 py-20 md:flex-row md:gap-8">
+<section
+    data-hero
+    class="relative flex min-h-[calc(100svh-80px)] flex-col justify-center leading-7"
+>
+    <div
+        class="flex w-full flex-col-reverse items-center justify-between gap-10 py-20 md:flex-row md:gap-12"
+    >
         <!-- Hero Content -->
-        <div class="max-w-[590px]">
-            <div class="hero-name mb-4">
-                <h1 class="mb-2 text-4xl">
+        <div class="max-w-[620px]">
+            <!-- Introduction -->
+            <div data-hero-item class="mb-5">
+                <h1 class="mb-2 text-4xl font-medium tracking-tight md:text-5xl">
                     Hi, I'm <span class="text-muted">Dwi.</span>
                 </h1>
 
-                <span class="text-muted font-light">
+                <span class="text-sm font-light text-muted">
                     Dwi Kurnia Surya · Jakarta, Indonesia
                 </span>
             </div>
 
-            <div class="hero-desc mb-6 flex flex-col gap-2">
+            <!-- Description -->
+            <div
+                data-hero-item
+                class="mb-7 flex flex-col gap-3 text-[15px] leading-7 md:text-base"
+            >
                 <p>
-                    I’m a software developer with 4+ years building scalable web
-                    applications and focus on creating reliable, maintainable,
-                    and impactful solutions.
+                    I'm a software engineer with 4+ years of experience building
+                    scalable web applications and digital products. I work
+                    across backend and frontend systems, focusing on reliable
+                    APIs, performance, and maintainable architecture.
                 </p>
 
                 <p class="text-muted">
-                    Explore some of my selected projects below.
+                    From database optimization and caching to background
+                    processing and search, I enjoy solving engineering
+                    challenges that make products better.
                 </p>
             </div>
 
             <!-- Actions -->
-            <div class="hero-actions flex items-center gap-2">
+            <div data-hero-item class="flex flex-wrap items-center gap-3">
                 <a
                     href="#projects"
-                    class="inline-flex items-center gap-2 rounded-xl bg-foreground px-6 py-3 text-sm text-background transition-opacity hover:opacity-80"
+                    class="group inline-flex items-center gap-2 rounded-xl bg-foreground px-6 py-3 text-sm text-background transition-all duration-300 hover:-translate-y-1 hover:opacity-85"
                 >
-                    Projects
-                    <Icon name="solar:arrow-right-up-linear" size={14} />
+                    Explore projects
+                    <Icon
+                        name="solar:arrow-right-up-linear"
+                        size={15}
+                        class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                 </a>
 
                 <a
                     href="/resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm text-foreground underline decoration-1 underline-offset-4 transition-colors hover:decoration-2"
+                    class="group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm text-foreground underline decoration-1 underline-offset-4 transition-all duration-300 hover:-translate-y-1 hover:decoration-2"
                 >
-                    Resume
-                    <Icon name="solar:arrow-right-up-linear" size={14} />
+                    View resume
+                    <Icon
+                        name="solar:arrow-right-up-linear"
+                        size={15}
+                        class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                 </a>
+            </div>
+
+            <!-- Availability -->
+            <div data-hero-item class="mt-9 flex items-center gap-2">
+                <span class="relative flex size-2">
+                    <span
+                        class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-50"
+                    ></span>
+                    <span
+                        class="relative inline-flex size-2 rounded-full bg-emerald-500"
+                    ></span>
+                </span>
+
+                <span class="text-xs text-muted">
+                    Open to interesting opportunities
+                </span>
             </div>
         </div>
 
         <!-- Profile Image -->
-        <div class="shrink-0">
+        <div data-hero-image class="group relative shrink-0">
+            <div
+                class="absolute -inset-2 rounded-[22px] border border-foreground/5 transition-transform duration-500 group-hover:rotate-2"
+            ></div>
+
             <img
-                class="w-[220px] rounded-2xl object-cover md:w-[270px]"
+                class="relative w-[220px] rounded-2xl object-cover transition-transform duration-500 group-hover:scale-[1.02] md:w-[270px]"
                 src="/images/profile.png"
                 alt="Dwi Kurnia Surya"
                 width="270"
                 height="270"
+                fetchpriority="high"
             />
         </div>
     </div>
@@ -66,8 +109,127 @@ import { Icon } from "astro-icon/components";
     <a
         href="#projects"
         aria-label="Scroll to projects"
-        class="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted transition-colors hover:text-foreground motion-safe:animate-bounce motion-reduce:animate-none"
+        data-hero-scroll
+        class="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-muted transition-colors duration-300 hover:text-foreground"
     >
-        <Icon name="solar:alt-arrow-down-linear" size={22} />
+        <span class="text-[10px] tracking-[0.2em] uppercase">
+            Scroll to explore
+        </span>
+        <Icon name="solar:alt-arrow-down-linear" size={20} />
     </a>
 </section>
+
+<script>
+    import { gsap } from "gsap";
+
+    const initHero = () => {
+        const hero = document.querySelector<HTMLElement>("[data-hero]");
+
+        if (!hero) return () => {};
+
+        const items = hero.querySelectorAll("[data-hero-item]");
+        const image = hero.querySelector<HTMLElement>("[data-hero-image]");
+        const scroll = hero.querySelector<HTMLElement>("[data-hero-scroll]");
+
+        const mm = gsap.matchMedia();
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            const timeline = gsap.timeline({
+                defaults: {
+                    ease: "power3.out",
+                },
+            });
+
+            // Content stagger reveal
+            timeline.fromTo(
+                items,
+                {
+                    y: 24,
+                    opacity: 0,
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.13,
+                },
+            );
+
+            // Profile image reveal
+            if (image) {
+                timeline.fromTo(
+                    image,
+                    {
+                        x: 24,
+                        scale: 0.94,
+                        opacity: 0,
+                    },
+                    {
+                        x: 0,
+                        scale: 1,
+                        opacity: 1,
+                        duration: 1,
+                        ease: "power3.out",
+                    },
+                    "-=0.8",
+                );
+            }
+
+            // Scroll indicator reveal
+            if (scroll) {
+                timeline.fromTo(
+                    scroll,
+                    {
+                        y: 10,
+                        opacity: 0,
+                    },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.6,
+                    },
+                    "-=0.3",
+                );
+
+                // Subtle arrow animation
+                const arrow = scroll.querySelector("svg");
+
+                if (arrow) {
+                    gsap.to(arrow, {
+                        y: 5,
+                        duration: 0.8,
+                        repeat: -1,
+                        yoyo: true,
+                        ease: "sine.inOut",
+                        delay: 0.5,
+                    });
+                }
+            }
+        });
+
+        // Reduced motion: show everything immediately
+        mm.add("(prefers-reduced-motion: reduce)", () => {
+            gsap.set([items, image, scroll].filter(Boolean), {
+                clearProps: "all",
+            });
+        });
+
+        return () => mm.revert();
+    };
+
+    let cleanup: (() => void) | undefined;
+
+    const setup = () => {
+        cleanup?.();
+        cleanup = initHero();
+    };
+
+    setup();
+
+    document.addEventListener("astro:before-swap", () => {
+        cleanup?.();
+        cleanup = undefined;
+    });
+
+    document.addEventListener("astro:page-load", setup);
+</script>

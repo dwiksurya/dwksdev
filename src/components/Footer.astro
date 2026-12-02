@@ -1,0 +1,296 @@
+
+---
+import { Icon } from "astro-icon/components";
+
+const socials = [
+    {
+        name: "GitHub",
+        url: "https://github.com/yourusername",
+        icon: "simple-icons:github",
+    },
+    {
+        name: "LinkedIn",
+        url: "https://linkedin.com/in/yourusername",
+        icon: "simple-icons:linkedin",
+    },
+    {
+        name: "Email",
+        url: "mailto:your@email.com",
+        icon: "solar:letter-linear",
+    },
+];
+
+const navigation = [
+    { label: "Projects", href: "#projects" },
+    { label: "Experience", href: "#experience" },
+    { label: "Tools & Stack", href: "#tools" },
+    { label: "About", href: "#about" },
+];
+---
+
+<footer id="footer" class="pt-24 md:pt-32">
+    <!-- Contact CTA -->
+    <div
+        class="footer-cta mb-20 border-t border-current/10 py-12 md:mb-24 md:py-16"
+    >
+        <span
+            class="footer-reveal mb-4 block text-xs uppercase tracking-widest text-muted"
+        >
+            Get in touch
+        </span>
+
+        <div
+            class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+        >
+            <div class="max-w-2xl">
+                <h2
+                    class="footer-headline text-3xl leading-tight tracking-tight md:text-5xl"
+                >
+                    Have a project in mind?
+                    <span class="text-muted">
+                        Let's build something together.
+                    </span>
+                </h2>
+            </div>
+
+            <a
+                href="mailto:your@email.com"
+                class="footer-reveal group inline-flex w-fit shrink-0 items-center gap-2 border-b border-current/20 pb-2 text-sm transition-colors duration-300 hover:border-current"
+            >
+                Get in touch
+
+                <Icon
+                    name="solar:arrow-right-up-linear"
+                    class="size-4 opacity-60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                />
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer Content -->
+    <div
+        class="grid grid-cols-1 gap-10 border-b border-current/10 pb-12 md:grid-cols-[1.5fr_1fr_1fr] md:gap-8"
+    >
+        <!-- Identity -->
+        <div class="footer-column">
+            <a
+                href="#"
+                class="text-lg font-semibold tracking-tight transition-opacity hover:opacity-70"
+            >
+                Dwi Kurnia Surya<span class="text-muted">.</span>
+            </a>
+
+            <p class="mt-3 max-w-xs text-sm leading-6 text-muted">
+                Software developer building scalable web applications
+                and meaningful digital products.
+            </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="footer-column">
+            <h3
+                class="mb-4 text-xs font-medium uppercase tracking-widest text-muted"
+            >
+                Navigation
+            </h3>
+
+            <ul class="flex flex-col gap-3">
+                {navigation.map((item) => (
+                    <li>
+                        <a
+                            href={item.href}
+                            class="footer-link inline-block text-sm text-muted transition-colors duration-300 hover:text-foreground"
+                        >
+                            {item.label}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+
+        <!-- Socials -->
+        <div class="footer-column">
+            <h3
+                class="mb-4 text-xs font-medium uppercase tracking-widest text-muted"
+            >
+                Socials
+            </h3>
+
+            <ul class="flex flex-col gap-3">
+                {socials.map((social) => (
+                    <li>
+                        <a
+                            href={social.url}
+                            target={social.name === "Email" ? undefined : "_blank"}
+                            rel={social.name === "Email" ? undefined : "noopener noreferrer"}
+                            class="footer-social group inline-flex items-center gap-2 text-sm text-muted transition-colors duration-300 hover:text-foreground"
+                        >
+                            <Icon
+                                name={social.icon}
+                                class="footer-social-icon size-4 transition-transform duration-300 group-hover:-translate-y-0.5"
+                            />
+
+                            {social.name}
+
+                            <Icon
+                                name="solar:arrow-right-up-linear"
+                                class="size-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-60"
+                            />
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div
+        class="flex flex-col gap-3 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
+    >
+        <p>
+            © {new Date().getFullYear()} Dwi Kurnia Surya. All rights reserved.
+        </p>
+
+        <a
+            href="#top"
+            class="back-to-top group inline-flex items-center gap-1.5 transition-colors duration-300 hover:text-foreground"
+        >
+            Back to top
+
+            <Icon
+                name="solar:arrow-up-linear"
+                class="size-3.5 transition-transform duration-300 group-hover:-translate-y-1"
+            />
+        </a>
+    </div>
+</footer>
+
+<script>
+    import gsap from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const initFooter = () => {
+        const footer = document.querySelector("#footer");
+
+        if (!footer) return () => {};
+
+        const mm = gsap.matchMedia();
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            const cta = footer.querySelector(".footer-cta");
+            const ctaReveal = footer.querySelectorAll(".footer-reveal");
+            const headline = footer.querySelector(".footer-headline");
+            const columns = footer.querySelectorAll(".footer-column");
+            const copyright = footer.querySelector(".back-to-top");
+
+            // Contact CTA reveal
+            gsap.fromTo(
+                ctaReveal,
+                {
+                    y: 24,
+                    opacity: 0,
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.75,
+                    stagger: 0.12,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: cta,
+                        start: "top 85%",
+                        once: true,
+                    },
+                }
+            );
+
+            // Headline reveal
+            gsap.fromTo(
+                headline,
+                {
+                    y: 30,
+                    opacity: 0,
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.9,
+                    delay: 0.1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: headline,
+                        start: "top 85%",
+                        once: true,
+                    },
+                }
+            );
+
+            // Footer columns stagger
+            gsap.fromTo(
+                columns,
+                {
+                    y: 24,
+                    opacity: 0,
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.7,
+                    stagger: 0.12,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: columns[0]?.parentElement,
+                        start: "top 90%",
+                        once: true,
+                    },
+                }
+            );
+
+            // Copyright / back to top reveal
+            gsap.fromTo(
+                copyright,
+                {
+                    opacity: 0,
+                    y: 10,
+                },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.6,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: copyright,
+                        start: "top 98%",
+                        once: true,
+                    },
+                }
+            );
+        });
+
+        mm.add("(prefers-reduced-motion: reduce)", () => {
+            gsap.set(footer.querySelectorAll("*"), {
+                clearProps: "opacity,transform",
+            });
+        });
+
+        return () => mm.revert();
+    };
+
+    let cleanup: (() => void) | undefined;
+
+    const setup = () => {
+        cleanup?.();
+        cleanup = initFooter();
+    };
+
+    setup();
+
+    document.addEventListener("astro:before-swap", () => {
+        cleanup?.();
+        cleanup = undefined;
+    });
+
+    document.addEventListener("astro:page-load", setup);
+</script>

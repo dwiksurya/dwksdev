@@ -1,3 +1,4 @@
+
 ---
 const experiences = [
     {
@@ -5,44 +6,63 @@ const experiences = [
         company: "PT Informatika Media Pratama",
         location: "East Jakarta, Indonesia · On-site",
         role: "Software Engineer",
+        current: true,
     },
     {
         period: "Feb 2020 — Jun 2021",
         company: "Alfaris Solution",
-        location: "Freelance",
-        role: "Full-stack Developer",
+        location: "Remote",
+        role: "Freelance Full-stack Developer",
+        current: false,
+    },
+    {
+        period: "Apr 2018 — Jul 2018",
+        company: "Syntax Corporation Indonesia",
+        location: "Cirebon, Indonesia · On-site",
+        role: "Internship",
+        current: false,
     },
 ];
 ---
 
 <section id="experience" class="py-24 md:py-32">
     <!-- Section Heading -->
-    <div class="mb-12 md:mb-16">
+    <div class="experience-heading mb-12 md:mb-16">
         <span class="mb-3 block text-xs uppercase tracking-widest text-muted">
             Experience
         </span>
 
-        <h2 class="text-3xl tracking-tight md:text-4xl">Where I've worked.</h2>
+        <h2 class="text-3xl tracking-tight md:text-4xl">
+            Where I've worked.
+        </h2>
     </div>
 
-    <!-- Experience List -->
-    <div class="border-t border-current/10">
+    <!-- Experience Timeline -->
+    <div class="experience-list relative border-t border-current/10">
         {experiences.map((experience, index) => (
-            <article class="grid grid-cols-1 gap-5 border-b border-current/10 py-8 md:grid-cols-[180px_1fr] md:gap-10 md:py-10">
+            <article
+                class="experience-item relative grid grid-cols-1 gap-5 border-b border-current/10 py-8 md:grid-cols-[180px_1fr] md:gap-10 md:py-10"
+                data-experience
+            >
                 <!-- Period -->
-                <div class="flex items-start justify-between md:block">
-                    <span class="text-xs text-muted">{experience.period}</span>
+                <div class="experience-period flex items-start justify-between md:block">
+                    <span class="text-xs text-muted">
+                        {experience.period}
+                    </span>
 
-                    {index === 0 && (
+                    {experience.current && (
                         <span class="inline-flex items-center gap-1.5 text-xs text-muted md:mt-3 md:flex">
-                            <span class="size-1.5 rounded-full bg-emerald-500"></span>
+                            <span class="relative flex size-1.5">
+                                <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-50"></span>
+                                <span class="relative size-1.5 rounded-full bg-emerald-500"></span>
+                            </span>
                             Current
                         </span>
                     )}
                 </div>
 
                 <!-- Details -->
-                <div class="min-w-0">
+                <div class="experience-details min-w-0">
                     <div class="flex flex-col gap-1 md:flex-row md:items-start md:justify-between md:gap-4">
                         <div>
                             <h3 class="text-xl font-medium tracking-tight">
@@ -54,7 +74,7 @@ const experiences = [
                             </p>
                         </div>
 
-                        <span class="shrink-0 text-xs text-muted md:pt-2">
+                        <span class="text-xs text-muted md:pt-2">
                             {experience.location}
                         </span>
                     </div>
@@ -63,3 +83,118 @@ const experiences = [
         ))}
     </div>
 </section>
+
+<script>
+    import gsap from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const initExperience = () => {
+        const section = document.querySelector("#experience");
+
+        if (!section) return () => {};
+
+        const mm = gsap.matchMedia();
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            const heading = section.querySelector(".experience-heading");
+
+            const items = gsap.utils.toArray<HTMLElement>(
+                section.querySelectorAll("[data-experience]")
+            );
+
+            // Section heading reveal
+            gsap.fromTo(
+                heading,
+                {
+                    y: 24,
+                    opacity: 0,
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: heading,
+                        start: "top 88%",
+                        once: true,
+                    },
+                }
+            );
+
+            // Experience items reveal
+            items.forEach((item) => {
+                const period = item.querySelector(".experience-period");
+                const details = item.querySelector(".experience-details");
+
+                if (!period || !details) return;
+
+                const timeline = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 88%",
+                        once: true,
+                    },
+                });
+
+                // Period reveal
+                timeline.fromTo(
+                    period,
+                    {
+                        y: 16,
+                        opacity: 0,
+                    },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.55,
+                        ease: "power3.out",
+                    }
+                );
+
+                // Company and role reveal
+                timeline.fromTo(
+                    details,
+                    {
+                        y: 20,
+                        opacity: 0,
+                    },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.7,
+                        ease: "power3.out",
+                    },
+                    "-=0.3"
+                );
+            });
+        });
+
+        // Reduced motion support
+        mm.add("(prefers-reduced-motion: reduce)", () => {
+            gsap.set(section.querySelectorAll("*"), {
+                clearProps: "opacity,transform",
+            });
+        });
+
+        return () => mm.revert();
+    };
+
+    let cleanup: (() => void) | undefined;
+
+    const setup = () => {
+        cleanup?.();
+        cleanup = initExperience();
+    };
+
+    setup();
+
+    document.addEventListener("astro:before-swap", () => {
+        cleanup?.();
+        cleanup = undefined;
+    });
+
+    document.addEventListener("astro:page-load", setup);
+</script>

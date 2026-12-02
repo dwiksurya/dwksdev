@@ -39,3 +39,100 @@ body {
   background-color: var(--color-foreground);
   color: white;
 }
+
+
+.hero-item {
+    opacity: 0;
+    animation: hero-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-name {
+    animation-delay: 0.1s;
+}
+
+.hero-desc {
+    animation-delay: 0.25s;
+}
+
+.hero-actions {
+    animation-delay: 0.4s;
+}
+
+.hero-image {
+    opacity: 0;
+    animation: image-enter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+.hero-scroll {
+    animation: scroll-enter 0.8s ease 0.8s both,
+               scroll-float 2s ease-in-out 1.6s infinite;
+}
+
+@keyframes hero-enter {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes image-enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes scroll-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scroll-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-item,
+    .hero-image,
+    .hero-scroll {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.project-image {
+    will-change: clip-path;
+}
+
+.project-image img {
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-image img {
+        transition: none !important;
+    }
+}
+
+.footer-cta,
+.footer-column {
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-link,
+    .footer-social-icon,
+    .back-to-top {
+        transition: none !important;
+    }
+}
